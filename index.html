@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake O'yini</title>
+  <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+  
+  <div class="wrapper">
+    
+    <div class="panel">
+      <div class="game-title">SNAKE</div>
+      
+      <div class="stat-box">
+        <div class="stat-label">Score</div>
+        <div class="stat-value" id="score">0</div>
+      </div>
+      
+      <div class="stat-box">
+        <div class="stat-label">Best</div>
+        <div class="stat-value hi" id="hi">0</div>
+      </div>
+      
+      <div class="stat-box">
+        <div class="stat-label">Daraja</div>
+        <div class="stat-value level" id="level">1</div>
+        <div class="speed-bar"><div class="speed-fill" id="speedbar"></div></div>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="controls">
+        <div class="controls-title">Boshqaruv</div>
+        <div class="key-row"><span class="key">W</span> / <span class="key">↑</span> Yuqori</div>
+        <div class="key-row"><span class="key">S</span> / <span class="key">↓</span> Quyi</div>
+        <div class="key-row"><span class="key">A</span> / <span class="key">←</span> Chap</div>
+        <div class="key-row"><span class="key">D</span> / <span class="key">→</span> O'ng</div>
+        <div class="key-row"><span class="key">P</span> Pauza</div>
+      </div>
+      
+      <div class="dpad">
+        <div class="dpad-row">
+          <div class="dpad-btn" id="btn-up">↑</div>
+        </div>
+        <div class="dpad-row">
+          <div class="dpad-btn" id="btn-left">←</div>
+          <div class="dpad-btn" id="btn-down">↓</div>
+          <div class="dpad-btn" id="btn-right">→</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="canvas-wrap">
+      <canvas id="c" width="400" height="400"></canvas>
+      
+      <div class="overlay" id="overlay">
+        <div class="overlay-title" id="ov-title">SNAKE</div>
+        <div class="overlay-score" id="ov-score">Ilonni boshqar<br>Ovqat ye, o'sib bor!</div>
+        <button class="play-btn" id="start-btn">BOSHLASH</button>
+      </div>
+    </div>
+    
+  </div>
+  
+  <script src="./main.js"></script>
+</body>
+</html>

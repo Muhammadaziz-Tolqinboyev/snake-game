@@ -1,0 +1,271 @@
+ @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;600;700&display=swap');
+ 
+ :root {
+  --bg: #0a0a12;
+  --panel: #12121e;
+  --border: #1e1e30;
+  --accent: #00ff9d;
+  --accent2: #ff2d78;
+  --accent3: #f7c948;
+  --text: #e0e0f0;
+  --muted: #555570;
+  --snake-head: #00ff9d;
+  --snake-body: #00cc7a;
+  --food: #ff2d78;
+  --grid: rgba(255,255,255,0.03);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+  radial-gradient(ellipse 60% 40% at 20% 20%, rgba(0,255,157,0.04) 0%, transparent 60%),
+  radial-gradient(ellipse 50% 50% at 80% 80%, rgba(255,45,120,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.wrapper {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+/* --- SIDE PANEL --- */
+.panel {
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  letter-spacing: 1px;
+  line-height: 1.6;
+  text-shadow: 0 0 20px rgba(0,255,157,0.4);
+}
+
+.stat-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.stat-value.hi { color: var(--accent3); }
+.stat-value.level { color: var(--accent); }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.controls-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.key-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.key {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  color: var(--text);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+}
+
+.speed-bar {
+  margin-top: 4px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.speed-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 10%;
+}
+
+/* --- CANVAS AREA --- */
+.canvas-wrap {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+/* --- OVERLAY --- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-radius: 12px;
+  background: rgba(10,10,18,0.88);
+  backdrop-filter: blur(4px);
+}
+
+.overlay-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 20px;
+  text-align: center;
+  line-height: 1.6;
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(0,255,157,0.5);
+}
+
+.overlay-title.gameover {
+  color: var(--accent2);
+  text-shadow: 0 0 30px rgba(255,45,120,0.5);
+}
+
+.overlay-score {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: var(--text);
+  text-align: center;
+  line-height: 2;
+}
+
+.overlay-score span { color: var(--accent3); }
+
+.play-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.15s;
+  text-shadow: 0 0 10px rgba(0,255,157,0.4);
+  box-shadow: 0 0 20px rgba(0,255,157,0.1);
+}
+
+.play-btn:hover {
+  background: rgba(0,255,157,0.1);
+  box-shadow: 0 0 30px rgba(0,255,157,0.25);
+  transform: scale(1.03);
+}
+
+.play-btn:active { transform: scale(0.97); }
+
+/* --- MOBILE DPAD --- */
+.dpad {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.dpad-row { display: flex; gap: 4px; }
+
+.dpad-btn {
+  width: 48px;
+  height: 48px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.1s;
+}
+
+.dpad-btn:active { background: var(--border); }
+
+@media (max-width: 600px) {
+  .wrapper { flex-direction: column; align-items: center; gap: 16px; }
+  .panel { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .stat-box { flex: 1; min-width: 80px; }
+  .controls { display: none; }
+  .dpad { display: flex; }
+  .game-title { width: 100%; }
+}
+
+/* Flash animation */
+@keyframes flash {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.flash { animation: flash 0.15s 2; }
+
+/* New record */
+.new-record {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: var(--accent3);
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(247,201,72,0.5);
+}
